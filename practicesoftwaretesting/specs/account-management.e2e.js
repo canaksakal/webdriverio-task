@@ -16,9 +16,10 @@ describe("Feature: Profile settings", () => {
   });
 
   it("should update a valid phone number", async () => {
-    await ProfilePage.updatePhone(phoneNumbers.valid);
+    const phoneNumber = await ProfilePage.generatePhoneNumber();
+    await ProfilePage.updatePhone(phoneNumber);
     await ProfilePage.expectSuccess(messages.profileUpdated);
-    await ProfilePage.expectPhoneNumber(phoneNumbers.valid);
+    await ProfilePage.expectPhoneNumber(phoneNumber);
   });
 
   it(`should reject an invalid phone number: ${phoneNumbers.invalidText}`, async () => {

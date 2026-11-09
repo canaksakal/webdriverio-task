@@ -10,14 +10,13 @@ npm install
 npm test
 ```
 
-## Features to test
+## Features to be tested
 
-- User authentication   +
-- Profile settings      +
-- Shopping cart         +
-- Favorites             +
-
-- Checkout
-- Product searching
+- User authentication   
+- Profile settings      
+- Shopping cart         
+- Favorites             
+- Checkout              
+- Product searching     
 - Language
 - Product sorting

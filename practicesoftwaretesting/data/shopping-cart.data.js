@@ -1,5 +1,5 @@
 module.exports = {
-  successfulAdditions: [
+  successfulCartAdditions: [
     {
       product: "Pliers",
       quantity: 1,
@@ -12,7 +12,7 @@ module.exports = {
     },
   ],
 
-  failedAdditions: [
+  failedCartAdditions: [
     {
       product: "Pliers",
       quantity: 100,

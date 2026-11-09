@@ -1,8 +1,8 @@
 module.exports = {
   validCredentials: [
     {
-      email: "customer@practicesoftwaretesting.com",
-      password: "welcome01",
+      email: process.env.USER_EMAIL,
+      password: process.env.USER_PASSWORD,
       profileDefaults: {
         postalCode: "1010",
         state: "Vienna",
@@ -10,7 +10,6 @@ module.exports = {
     },
   ],
   phoneNumbers: {
-    valid: "+12345678910",
     invalidText: "not-a-phone",
   },
   messages: {

@@ -1,75 +1,52 @@
-const { $, $$, browser } = require("@wdio/globals");
+const { $$, browser } = require("@wdio/globals");
 const Page = require("./page");
+const FavoriteCard = require("./components/favorite-card.component");
 
 class FavoritesPage extends Page {
   get favoriteCards() {
     return $$('[data-test^="favorite-"]');
   }
 
-  get favoriteNames() {
-    return $$('[data-test="product-name"]');
+  constructor() {
+    super("/account/favorites");
   }
 
-  get deleteButtons() {
-    return $$('[data-test="delete"]');
-  }
-
-  async openFavorites() {
-    await this.open("/account/favorites");
+  async open() {
+    await super.open();
     await this.pageTitle.waitForDisplayed();
+    await this.waitForFavoritesToLoad();
+  }
 
+  async waitForFavoritesToLoad() {
     await browser
       .waitUntil(async () => (await this.favoriteCards).length > 0, {
         timeout: 5000,
       })
-      .catch(() => {});
+      .catch((err) => {
+        if (!/timeout|timed out/i.test(err.message)) throw err; // only "empty" is OK
+      });
   }
 
   async getFavoriteCards() {
-    const cards = await this.favoriteCards;
-    const favorites = [];
+    return this.favoriteCards.map((card) => new FavoriteCard(card));
+  }
 
+  async findFavoriteCard(productName) {
+    const cards = await this.getFavoriteCards();
     for (const card of cards) {
-      const name = await card.$('[data-test="product-name"]');
-
-      favorites.push({
-        product: (await name.getText()).trim(),
-        card,
-      });
+      if ((await card.getName()) === productName) return card;
     }
-
-    return favorites;
+    return undefined;
   }
 
   async getFavorites() {
-    const favorites = await this.getFavoriteCards();
-    return favorites.map((favorite) => favorite.product);
-  }
+    const cards = await this.getFavoriteCards();
 
-  async removeFromFavorites(productName) {
-    const favorites = await this.getFavoriteCards();
-    const favorite = favorites.find((item) => item.product === productName);
-
-    if (!favorite) return;
-    await favorite.card.$('[data-test="delete"]').click();
-    await browser.waitUntil(
-      async () => {
-        const cards = await this.favoriteCards;
-
-        for (const card of cards) {
-          const name = await card.$('[data-test="product-name"]');
-
-          if ((await name.getText()).trim() === productName) {
-            return false;
-          }
-        }
-
-        return true;
-      },
-      {
-        timeoutMsg: `"${productName}" was not removed from favorites`,
-      },
-    );
+    const names = [];
+    for (const card of cards) {
+      names.push(await card.getName());
+    }
+    return names;
   }
 }
 

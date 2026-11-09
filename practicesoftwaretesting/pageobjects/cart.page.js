@@ -1,40 +1,54 @@
 const { browser, $, $$ } = require("@wdio/globals");
-const { expect } = require("chai");
 const Page = require("./page");
+const CartRow = require("./components/cart-row.component");
 
 class CartPage extends Page {
   get cartLink() {
     return $('[data-test="nav-cart"]');
   }
-  get productTitles() {
-    return $$('[data-test="product-title"]');
+  get rows() {
+    return $$('tr:has([data-test="product-title"])');
   }
-  get productQuantities() {
-    return $$('[data-test="product-quantity"]');
+  get emptyCartMessage() {
+    return $("p*=The cart is empty");
+  }
+  get cartComponent() {
+    return $("app-cart");
   }
 
-  openCart(path = "/checkout") {
-    return this.open(path);
+  constructor() {
+    super("/checkout");
   }
 
-  // Cart rows are rendered asynchronously; an empty cart renders no rows at all
-  async getCartItems(timeout = 5000) {
-    await browser
-      .waitUntil(async () => (await this.productTitles).length > 0, { timeout })
-      .catch(() => {});
+  async hasNoCart() {
+    const cartId = await browser.execute(() =>
+      sessionStorage.getItem("cart_id"),
+    );
+    return cartId === null;
+  }
 
-    const titles = await this.productTitles;
-    const quantities = await this.productQuantities;
+  async waitForCartToLoad() {
+    await this.cartComponent.waitForExist();
+    await browser.waitUntil(
+      async () =>
+        (await this.hasNoCart()) ||
+        (await this.rows).length > 0 ||
+        (await this.emptyCartMessage.isDisplayed()),
+      {
+        timeoutMsg:
+          'Cart did not load: a cart exists but shows no product rows and no "cart is empty" message',
+      },
+    );
+  }
 
+  async getCartItems() {
+    await this.waitForCartToLoad();
+
+    const rows = await this.rows.map((row) => new CartRow(row));
     const items = [];
-
-    for (let i = 0; i < titles.length; i++) {
-      items.push({
-        product: (await titles[i].getText()).trim(),
-        quantity: Number(await quantities[i].getValue()),
-      });
+    for (const row of rows) {
+      items.push(await row.toItem());
     }
-
     return items;
   }
 }

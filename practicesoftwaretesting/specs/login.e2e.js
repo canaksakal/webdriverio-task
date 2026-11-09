@@ -1,7 +1,6 @@
 const chai = require("chai");
 const { browser, expect: expectWdio } = require("@wdio/globals");
 chai.should();
-// const { assert, expect } = chai;
 const LoginPage = require("../pageobjects/login.page");
 const { validCredentials, invalidCredentials } = require("../data/user.data");
 const { clearSession } = require("../helpers/session.helper");
@@ -13,24 +12,12 @@ describe("Feature: User authentication", () => {
     await expectWdio(LoginPage.inputEmail).toBeDisplayed();
   });
 
-  validCredentials.forEach(({ email, password, directedPage }) => {
+  validCredentials.forEach(({ email, password }) => {
     it(`Successful sign-in with valid credentials`, async () => {
-      await LoginPage.loginAs({ email, password });
+      await LoginPage.login({ email, password });
 
       const currentUrl = await browser.getUrl();
       currentUrl.should.contain("/account");
-
-      /* 
-      const url = new URL(await browser.getUrl());
-      assert.strictEqual(
-        url.pathname,
-        directedPage.path,
-        `user should land on the ${directedPage.name}`,
-      ); 
-      */
-
-      //expect(await AccountPage.navMenu.waitForDisplayed()).to.be.true;
-      //(await AccountPage.navSignIn.isExisting()).should.equal(false);
     });
   });
 
@@ -44,16 +31,6 @@ describe("Feature: User authentication", () => {
       await expectWdio(LoginPage.loginError).toHaveText(errorMessage);
       const error = await LoginPage.loginError.getText();
       error.should.equal(errorMessage);
-
-      /* 
-        assert.include(
-        await browser.getUrl(),
-        "/auth/login",
-        "user should stay on the sign-in page",
-      ); 
-      */
-
-      // expect(await LoginPage.navMenu.isExisting()).to.equal(false);
     });
   });
 });
