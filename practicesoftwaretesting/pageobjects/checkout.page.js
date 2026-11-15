@@ -1,4 +1,4 @@
-const { browser, $ } = require("@wdio/globals");
+const { $ } = require("@wdio/globals");
 
 class CheckoutPage {
   get proceedFromCart() {
@@ -54,7 +54,6 @@ class CheckoutPage {
     await this.orderConfirmation.waitForDisplayed();
     return await this.orderConfirmation.getText();
   }
-
 }
 
 module.exports = new CheckoutPage();

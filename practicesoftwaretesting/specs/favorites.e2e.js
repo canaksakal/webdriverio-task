@@ -1,3 +1,4 @@
+const { expect: expectWdio } = require("@wdio/globals");
 const chai = require("chai");
 chai.should();
 const LoginPage = require("../pageobjects/login.page");
@@ -29,8 +30,11 @@ describe("Feature: Favorites", () => {
       (await FavoritesPage.getFavorites()).should.not.include(product);
       await openProductDetails(product);
       await ProductPage.addToFavorites();
-      const message = await ProductPage.toast.getText();
-      message.toLowerCase().should.contain(successMessage.toLowerCase());
+      await expectWdio(ProductPage.toast.root).toHaveText(
+        expectWdio.stringContaining(successMessage),
+        { ignoreCase: true },
+      );
+
       await FavoritesPage.open();
       (await FavoritesPage.getFavorites()).should.include(product);
     });
@@ -43,8 +47,10 @@ describe("Feature: Favorites", () => {
       (await FavoritesPage.getFavorites()).should.include(product);
       await openProductDetails(product);
       await ProductPage.addToFavorites();
-      const message = await ProductPage.toast.getText();
-      message.toLowerCase().should.contain(errorMessage.toLowerCase());
+      await expectWdio(ProductPage.toast.root).toHaveText(
+        expectWdio.stringContaining(errorMessage),
+        { ignoreCase: true },
+      );
     });
   });
 });

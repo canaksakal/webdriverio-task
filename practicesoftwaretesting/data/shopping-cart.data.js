@@ -1,12 +1,12 @@
 module.exports = {
   successfulCartAdditions: [
     {
-      product: "Pliers",
+      product: "Hammer",
       quantity: 1,
       successMessage: "Product added to shopping cart.",
     },
     {
-      product: "Pliers",
+      product: "Hammer",
       quantity: 99,
       successMessage: "Product added to shopping cart.",
     },
@@ -14,7 +14,7 @@ module.exports = {
 
   failedCartAdditions: [
     {
-      product: "Pliers",
+      product: "Hammer",
       quantity: 100,
       errorMessage: "You can order at most 99 of this product.",
     },

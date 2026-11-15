@@ -1,7 +1,7 @@
 const { $ } = require("@wdio/globals");
-const Page = require("./page");
+const BasePage = require("./base.page");
 
-class ProductPage extends Page {
+class ProductPage extends BasePage {
   get quantityInput() {
     return $('[data-test="quantity"]');
   }

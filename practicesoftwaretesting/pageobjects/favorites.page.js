@@ -1,12 +1,8 @@
 const { $$, browser } = require("@wdio/globals");
-const Page = require("./page");
+const BasePage = require("./base.page");
 const FavoriteCard = require("./components/favorite-card.component");
 
-class FavoritesPage extends Page {
-  get favoriteCards() {
-    return $$('[data-test^="favorite-"]');
-  }
-
+class FavoritesPage extends BasePage {
   constructor() {
     super("/account/favorites");
   }
@@ -15,6 +11,9 @@ class FavoritesPage extends Page {
     await super.open();
     await this.pageTitle.waitForDisplayed();
     await this.waitForFavoritesToLoad();
+  }
+  get favoriteCards() {
+    return $$('[data-test^="favorite-"]');
   }
 
   async waitForFavoritesToLoad() {

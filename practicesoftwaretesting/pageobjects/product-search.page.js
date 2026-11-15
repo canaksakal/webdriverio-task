@@ -1,21 +1,19 @@
 const { browser, $, $$ } = require("@wdio/globals");
-const Page = require("./page");
+const BasePage = require("./base.page");
 
-class ProductSearchPage extends Page {
+class ProductSearchPage extends BasePage {
+  async open() {
+    await super.open();
+    await browser.waitUntil(async () => (await this.productNames).length > 0, {
+      timeoutMsg: "Product grid did not load on the home page",
+    });
+  }
   get searchCaption() {
     return $('[data-test="search-caption"]');
   }
 
   get productNames() {
     return $$('[data-test="product-name"]');
-  }
-
-  async open() {
-    await super.open();
-    await browser.waitUntil(
-      async () => (await this.productNames).length > 0,
-      { timeoutMsg: "Product grid did not load on the home page" },
-    );
   }
 
   async searchFor(product) {

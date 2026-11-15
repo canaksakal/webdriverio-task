@@ -1,18 +1,18 @@
 const LoginPage = require("../pageobjects/login.page");
 const ProfilePage = require("../pageobjects/profile.page");
-const {
-  validCredentials,
-  phoneNumbers,
-  messages,
-} = require("../data/user.data");
-
-const [validUser] = validCredentials;
+const { createUser } = require("../helpers/user.helper");
+const { phoneNumbers, messages } = require("../data/user.data");
 
 describe("Feature: Profile settings", () => {
+  let user;
+
+  before(async () => {
+    user = await createUser();
+  });
+
   beforeEach(async () => {
-    await LoginPage.loginAs(validUser);
+    await LoginPage.loginAs(user);
     await ProfilePage.open();
-    await ProfilePage.fillRequiredFields(validUser.profileDefaults);
   });
 
   it("should update a valid phone number", async () => {

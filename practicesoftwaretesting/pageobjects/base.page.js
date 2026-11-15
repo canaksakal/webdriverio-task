@@ -1,7 +1,7 @@
 const { browser, $ } = require("@wdio/globals");
 const HeaderComponent = require("./components/header.component");
 const ToastComponent = require("./components/toast.component");
-module.exports = class Page {
+module.exports = class BasePage {
   constructor(path = "/") {
     this.path = path;
     this.header = new HeaderComponent();

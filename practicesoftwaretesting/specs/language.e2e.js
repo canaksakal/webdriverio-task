@@ -1,6 +1,4 @@
-const chai = require("chai");
-const { browser, expect: expectWdio } = require("@wdio/globals");
-chai.should();
+const { expect: expectWdio } = require("@wdio/globals");
 const { clearSession } = require("../helpers/session.helper");
 const {
   expectNavMenuIn,

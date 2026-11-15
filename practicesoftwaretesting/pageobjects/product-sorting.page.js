@@ -1,7 +1,16 @@
 const { $, $$ } = require("@wdio/globals");
-const Page = require("./page");
+const BasePage = require("./base.page");
 
-class ProductSortingPage extends Page {
+class ProductSortingPage extends BasePage {
+  constructor() {
+    super("/");
+  }
+
+  async open() {
+    await super.open();
+    await this.sortingSelect.waitForDisplayed();
+  }
+
   get sortingSelect() {
     return $('[data-test="sort"]');
   }
@@ -10,15 +19,6 @@ class ProductSortingPage extends Page {
   }
   get productPrices() {
     return $$('[data-test="product-price"]');
-  }
-
-  constructor() {
-    super("/");
-  }
-
-  async open() {
-    await super.open();
-    await this.sortingSelect.waitForDisplayed();
   }
 
   async selectSortingOption(value) {

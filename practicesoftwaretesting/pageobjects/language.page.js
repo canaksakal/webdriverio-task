@@ -1,7 +1,10 @@
 const { browser, $, $$ } = require("@wdio/globals");
-const Page = require("./page");
+const BasePage = require("./base.page");
 
-class LanguagePage extends Page {
+class LanguagePage extends BasePage {
+  constructor() {
+    super("/");
+  }
 
   get languageSelect() {
     return $('[data-test="language-select"]');
@@ -22,10 +25,6 @@ class LanguagePage extends Page {
 
   get filterHeadings() {
     return $$("#filters h4");
-  }
-
-  constructor() {
-    super("/");
   }
 
   async getCurrentLanguageCode() {

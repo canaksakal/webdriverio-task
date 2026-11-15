@@ -20,14 +20,16 @@ describe("Feature: Shopping cart", () => {
     it(`User adds ${quantity} units of "${product}" to the cart successfully`, async () => {
       await openProductDetails(product);
       await ProductPage.addToCart(quantity);
-      const message = await ProductPage.toast.getText();
-      message.toLowerCase().should.contain(successMessage.toLowerCase());
+      await expectWdio(ProductPage.toast.root).toHaveText(
+        expectWdio.stringContaining(successMessage),
+        { ignoreCase: true },
+      );
+
       await CartPage.open();
       const items = await CartPage.getCartItems();
       const item = items.find((i) => i.product === product);
       chai.expect(item, `"${product}" should be in the cart`).to.exist;
       item.quantity.should.equal(quantity);
-
     });
   });
 
@@ -35,8 +37,11 @@ describe("Feature: Shopping cart", () => {
     it(`User adds too many units (${quantity}) of "${product}" and it fails`, async () => {
       await openProductDetails(product);
       await ProductPage.addToCart(quantity);
-      const message = await ProductPage.toast.getText();
-      message.toLowerCase().should.contain(errorMessage.toLowerCase());
+      await expectWdio(ProductPage.toast.root).toHaveText(
+        expectWdio.stringContaining(errorMessage),
+        { ignoreCase: true },
+      );
+
       await CartPage.open();
       const items = await CartPage.getCartItems();
       items.map((i) => i.product).should.not.include(product);

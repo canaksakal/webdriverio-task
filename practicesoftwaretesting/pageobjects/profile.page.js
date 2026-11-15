@@ -1,27 +1,8 @@
 const { browser, $ } = require("@wdio/globals");
 const { expect } = require("chai");
-const Page = require("./page");
+const BasePage = require("./base.page");
 
-class ProfilePage extends Page {
-  get inputFirstName() {
-    return $('[data-test="first-name"]');
-  }
-  get inputPhone() {
-    return $('[data-test="phone"]');
-  }
-  get inputPostalCode() {
-    return $('[data-test="postal_code"]');
-  }
-  get inputState() {
-    return $('[data-test="state"]');
-  }
-  get btnUpdate() {
-    return $('[data-test="update-profile-submit"]');
-  }
-  get successMessage() {
-    return $(".alert-success");
-  }
-
+class ProfilePage extends BasePage {
   constructor() {
     super("/account/profile");
   }
@@ -36,14 +17,21 @@ class ProfilePage extends Page {
     );
   }
 
-  async fillRequiredFields({ postalCode, state }) {
-    if (!(await this.inputPostalCode.getValue())) {
-      await this.inputPostalCode.setValue(postalCode);
-    }
-    if (!(await this.inputState.getValue())) {
-      await this.inputState.setValue(state);
-    }
+  get inputFirstName() {
+    return $('[data-test="first-name"]');
   }
+  get inputPhone() {
+    return $('[data-test="phone"]');
+  }
+  get btnUpdate() {
+    return $('[data-test="update-profile-submit"]');
+  }
+  get successMessage() {
+    return $(
+      '//form[.//*[@data-test="update-profile-submit"]]//*[@role="alert"]',
+    );
+  }
+
   async generatePhoneNumber() {
     return `05${Math.floor(100000000 + Math.random() * 900000000)}`;
   }

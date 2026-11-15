@@ -1,8 +1,11 @@
 const { browser, $, $$ } = require("@wdio/globals");
-const Page = require("./page");
+const BasePage = require("./base.page");
 const CartRow = require("./components/cart-row.component");
 
-class CartPage extends Page {
+class CartPage extends BasePage {
+  constructor() {
+    super("/checkout");
+  }
   get cartLink() {
     return $('[data-test="nav-cart"]');
   }
@@ -14,10 +17,6 @@ class CartPage extends Page {
   }
   get cartComponent() {
     return $("app-cart");
-  }
-
-  constructor() {
-    super("/checkout");
   }
 
   async hasNoCart() {

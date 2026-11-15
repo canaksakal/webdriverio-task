@@ -1,7 +1,10 @@
 const { $ } = require("@wdio/globals");
-const Page = require("./page");
+const BasePage = require("./base.page");
 
-class LoginPage extends Page {
+class LoginPage extends BasePage {
+  constructor() {
+    super("/auth/login");
+  }
   get inputEmail() {
     return $('[data-test="email"]');
   }
@@ -13,10 +16,6 @@ class LoginPage extends Page {
   }
   get loginError() {
     return $('[data-test="login-error"]');
-  }
-
-  constructor() {
-    super("/auth/login");
   }
 
   async enterEmail(email) {

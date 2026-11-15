@@ -1,15 +1,7 @@
 const { $, $$ } = require("@wdio/globals");
-const Page = require("./page");
+const BasePage = require("./base.page");
 
-class InvoicePage extends Page {
-  get table() {
-    return $("table");
-  }
-
-  get rows() {
-    return $$("table tbody tr");
-  }
-
+class InvoicePage extends BasePage {
   constructor() {
     super("/account/invoices");
   }
@@ -17,6 +9,14 @@ class InvoicePage extends Page {
   async openInvoices() {
     await this.open();
     await this.table.waitForDisplayed();
+  }
+
+  get table() {
+    return $("table");
+  }
+
+  get rows() {
+    return $$("table tbody tr");
   }
 
   async getInvoiceNumbers() {
