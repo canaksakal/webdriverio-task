@@ -7,9 +7,6 @@ class CartPage extends BasePage {
   constructor() {
     super("/checkout");
   }
-  get cartLink() {
-    return $('[data-test="nav-cart"]');
-  }
   get rows() {
     return $$('tr:has([data-test="product-title"])');
   }

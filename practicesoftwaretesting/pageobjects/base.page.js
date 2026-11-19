@@ -13,11 +13,4 @@ module.exports = class BasePage {
   get pageTitle() {
     return $('[data-test="page-title"]');
   }
-
-  get navMenu() {
-    return $('[data-test="nav-menu"]');
-  }
-  get navSignIn() {
-    return $('[data-test="nav-sign-in"]');
-  }
 };

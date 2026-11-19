@@ -19,7 +19,7 @@ describe("Feature: User authentication", () => {
       await expectWdio(browser).toHaveUrl(
         expectWdio.stringContaining("/account"),
       );
-      await expectWdio(LoginPage.navMenu).toHaveText(fullName);
+      await expectWdio(LoginPage.header.userMenu).toHaveText(fullName);
       await expectWdio(LoginPage.pageTitle).toHaveText("My account");
     });
   });
@@ -34,8 +34,8 @@ describe("Feature: User authentication", () => {
       await expectWdio(browser).toHaveUrl(
         expectWdio.stringContaining("/auth/login"),
       );
-      await expectWdio(LoginPage.navMenu).not.toBeDisplayed();
-      await expectWdio(LoginPage.navSignIn).toBeDisplayed();
+      await expectWdio(LoginPage.header.userMenu).not.toBeDisplayed();
+      await expectWdio(LoginPage.header.signInLink).toBeDisplayed();
       await expectWdio(LoginPage.inputEmail).toBeDisplayed();
     });
   });

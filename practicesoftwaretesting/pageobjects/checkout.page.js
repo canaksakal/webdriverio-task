@@ -1,6 +1,7 @@
 const { $ } = require("@wdio/globals");
+const BasePage = require("./base.page");
 
-class CheckoutPage {
+class CheckoutPage extends BasePage{
   get proceedFromCart() {
     return $('[data-test="proceed-1"]');
   }
@@ -16,7 +17,7 @@ class CheckoutPage {
   get paymentMethod() {
     return $('[data-test="payment-method"]');
   }
-  get confirmButton() {
+  get finishButton() {
     return $('[data-test="finish"]');
   }
   get paymentSuccess() {
@@ -63,8 +64,20 @@ class CheckoutPage {
     await this.paymentMethod.selectByVisibleText(method);
   }
   async confirmPayment() {
-    await this.confirmButton.waitForEnabled();
-    await this.confirmButton.click();
+    await this.finishButton.waitForClickable({
+      timeoutMsg: "Confirm payment button is not clickable",
+    });
+    await this.finishButton.click();
+  }
+
+  async placeOrder() {
+    await this.paymentSuccess.waitForDisplayed({
+      timeoutMsg: "Payment was not confirmed before placing the order",
+    });
+    await this.finishButton.waitForClickable({
+      timeoutMsg: "Place order button is not clickable",
+    });
+    await this.finishButton.click();
   }
 
   async getPaymentSuccessMessage() {

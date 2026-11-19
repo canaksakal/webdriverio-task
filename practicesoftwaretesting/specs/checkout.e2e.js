@@ -54,7 +54,7 @@ describe("Feature: Checkout", () => {
       new RegExp(successMessage.replace(" is ", " (is|was) ")),
     );
 
-    await CheckoutPage.confirmPayment();
+    await CheckoutPage.placeOrder();
     const confirmationText = await CheckoutPage.getOrderConfirmation();
     const invoiceNumber = (confirmationText.match(/INV-\d+/) || [])[0];
     chai.expect(invoiceNumber, "Invoice number should be shown").to.exist;

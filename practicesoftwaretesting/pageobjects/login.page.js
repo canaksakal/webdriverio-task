@@ -34,7 +34,7 @@ class LoginPage extends BasePage {
     await this.enterEmail(email);
     await this.enterPassword(password);
     await this.submit();
-    await this.navMenu.waitForDisplayed();
+    await this.header.userMenu.waitForDisplayed();
   }
   async loginAs(credentials) {
     await this.open();

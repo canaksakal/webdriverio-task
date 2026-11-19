@@ -5,7 +5,7 @@ const { translations } = require("../data/language.data");
 async function expectNavMenuIn(languageName) {
   const expected = translations[languageName].navMenu;
   for (const [item, text] of Object.entries(expected)) {
-    await expectWdio(LanguagePage.navMenu[item]).toHaveText(text, {
+    await expectWdio(LanguagePage.header.navLinks[item]).toHaveText(text, {
       message: `"${item}" nav item should be displayed in ${languageName}`,
     });
   }

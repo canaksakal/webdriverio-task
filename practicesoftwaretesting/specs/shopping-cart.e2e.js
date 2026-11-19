@@ -13,7 +13,7 @@ const {
 describe("Feature: Shopping cart", () => {
   beforeEach(async () => {
     await clearSession();
-    await expectWdio(CartPage.cartLink).not.toBeDisplayed();
+    await expectWdio(CartPage.header.cartLink).not.toBeDisplayed();
   });
 
   successfulCartAdditions.forEach(({ product, quantity, successMessage }) => {
@@ -63,7 +63,7 @@ describe("Feature: Shopping cart", () => {
         await CartPage.hasNoCart(),
         "no cart should be created after a failed add",
       ).to.be.true;
-      await expectWdio(CartPage.cartLink).not.toBeDisplayed();
+      await expectWdio(CartPage.header.cartLink).not.toBeDisplayed();
       await expectWdio(CartPage.rows).toBeElementsArrayOfSize(0);
     });
   });

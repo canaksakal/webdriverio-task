@@ -11,20 +11,24 @@ describe("Feature: Language", () => {
   beforeEach(async () => {
     await clearSession();
     await LanguagePage.open();
-    await expectWdio(LanguagePage.languageSelect).toBeDisplayed();
-    await expectWdio(LanguagePage.navMenu.signIn).toBeDisplayed();
+    await expectWdio(LanguagePage.header.languageSelect).toBeDisplayed();
+    await expectWdio(LanguagePage.header.signInLink).toBeDisplayed();
   });
 
   languageExamples.forEach(({ defaultLanguage, targetLanguage }) => {
     it(`User switches website language to "${targetLanguage}"`, async () => {
       if (
-        (await LanguagePage.getCurrentLanguageCode()) !==
+        (await LanguagePage.header.getCurrentLanguageCode()) !==
         translations[defaultLanguage].code
       ) {
-        await LanguagePage.changeLanguageTo(translations[defaultLanguage].code);
+        await LanguagePage.header.changeLanguageTo(
+          translations[defaultLanguage].code,
+        );
       }
       await expectNavMenuIn(defaultLanguage);
-      await LanguagePage.changeLanguageTo(translations[targetLanguage].code);
+      await LanguagePage.header.changeLanguageTo(
+        translations[targetLanguage].code,
+      );
       await expectNavMenuIn(targetLanguage);
       await expectFiltersIn(targetLanguage);
     });

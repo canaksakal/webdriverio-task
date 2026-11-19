@@ -30,6 +30,7 @@ class FavoritesPage extends BasePage {
         ),
       { timeoutMsg: "The favorites request did not complete" },
     );
+
     await browser.waitUntil(
       async () =>
         (await this.favoriteCards).length > 0 ||
