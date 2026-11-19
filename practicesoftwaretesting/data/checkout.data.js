@@ -2,7 +2,7 @@ module.exports = {
   product: "Slip Joint Pliers",
   quantity: 2,
   paymentMethod: "Cash on Delivery",
-  successMessage: "payment is successful",
+  successMessage: "Payment was successful",
 
   billingAddressDefaults: {
     country: "Austria",

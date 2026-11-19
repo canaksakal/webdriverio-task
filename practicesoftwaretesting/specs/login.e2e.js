@@ -1,6 +1,4 @@
-const chai = require("chai");
 const { browser, expect: expectWdio } = require("@wdio/globals");
-chai.should();
 const LoginPage = require("../pageobjects/login.page");
 const { validCredentials, invalidCredentials } = require("../data/user.data");
 const { clearSession } = require("../helpers/session.helper");
@@ -13,7 +11,7 @@ describe("Feature: User authentication", () => {
   });
 
   validCredentials.forEach(({ scenario, fullName, email, password }) => {
-    it(`Successful sign-in: ${scenario}`, async () => {
+    it(`User signs in successfully as a ${scenario}`, async () => {
       await LoginPage.login({ email, password });
 
       await expectWdio(browser).toHaveUrl(
@@ -25,10 +23,8 @@ describe("Feature: User authentication", () => {
   });
 
   invalidCredentials.forEach(({ scenario, email, password, errorMessage }) => {
-    it(`Failed sign-in: ${scenario}`, async () => {
-      await LoginPage.enterEmail(email);
-      await LoginPage.enterPassword(password);
-      await LoginPage.submit();
+    it(`User cannot sign in with ${scenario}`, async () => {
+      await LoginPage.login({ email, password });
 
       await expectWdio(LoginPage.loginError).toHaveText(errorMessage);
       await expectWdio(browser).toHaveUrl(

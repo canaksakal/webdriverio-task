@@ -1,6 +1,7 @@
 const { expect: expectWdio } = require("@wdio/globals");
 const { clearSession } = require("../helpers/session.helper");
 const {
+  ensureLanguage,
   expectNavMenuIn,
   expectFiltersIn,
 } = require("../helpers/language.helper");
@@ -17,18 +18,13 @@ describe("Feature: Language", () => {
 
   languageExamples.forEach(({ defaultLanguage, targetLanguage }) => {
     it(`User switches website language to "${targetLanguage}"`, async () => {
-      if (
-        (await LanguagePage.header.getCurrentLanguageCode()) !==
-        translations[defaultLanguage].code
-      ) {
-        await LanguagePage.header.changeLanguageTo(
-          translations[defaultLanguage].code,
-        );
-      }
+      await ensureLanguage(translations[defaultLanguage].code);
       await expectNavMenuIn(defaultLanguage);
+
       await LanguagePage.header.changeLanguageTo(
         translations[targetLanguage].code,
       );
+
       await expectNavMenuIn(targetLanguage);
       await expectFiltersIn(targetLanguage);
     });

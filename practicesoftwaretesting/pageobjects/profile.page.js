@@ -40,9 +40,6 @@ class ProfilePage extends BasePage {
     return $('[role="alert"].alert-danger');
   }
 
-  async generatePhoneNumber() {
-    return `05${Math.floor(100000000 + Math.random() * 900000000)}`;
-  }
   async updatePhone(phoneNumber) {
     await this.inputPhone.setValue(phoneNumber);
     await this.btnUpdate.click();

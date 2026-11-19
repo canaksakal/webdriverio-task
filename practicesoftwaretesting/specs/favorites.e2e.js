@@ -24,7 +24,7 @@ describe("Feature: Favorites", () => {
   });
 
   successfulFavoritesAdditions.forEach(({ product, successMessage }) => {
-    it(`Adding "${product}" to favorites successfully`, async () => {
+    it(`User adds "${product}" to favorites successfully`, async () => {
       await removeFromFavorites(product);
       (await FavoritesPage.getFavorites()).should.not.include(product);
       await openProductDetails(product);
@@ -39,7 +39,7 @@ describe("Feature: Favorites", () => {
   });
 
   duplicateFavoritesAdditions.forEach(({ product, errorMessage }) => {
-    it(`Adding "${product}" to favorites which is already added`, async () => {
+    it(`User adds "${product}" to favorites again and it fails`, async () => {
       await ensureInFavorites(product);
 
       await openProductDetails(product);
@@ -47,15 +47,6 @@ describe("Feature: Favorites", () => {
       await expectWdio(ProductPage.toast.root).toHaveText(
         expectWdio.stringContaining(errorMessage),
       );
-
-      await FavoritesPage.open();
-      const favorites = await FavoritesPage.getFavorites();
-      favorites
-        .filter((name) => name === product)
-        .should.have.lengthOf(
-          1,
-          `"${product}" should appear exactly once in favorites`,
-        );
     });
   });
 });

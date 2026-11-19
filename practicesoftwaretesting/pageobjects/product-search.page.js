@@ -2,6 +2,10 @@ const { browser, $, $$ } = require("@wdio/globals");
 const BasePage = require("./base.page");
 
 class ProductSearchPage extends BasePage {
+  constructor() {
+    super("/");
+  }
+
   async open() {
     await super.open();
     await browser.waitUntil(async () => (await this.productNames).length > 0, {
@@ -48,23 +52,15 @@ class ProductSearchPage extends BasePage {
     );
   }
 
-  async openProduct(productName) {
-    let productCard;
-    await browser.waitUntil(
-      async () => {
-        for (const name of await this.productNames) {
-          if ((await name.getText()).trim() === productName) {
-            productCard = name;
-            return true;
-          }
-        }
-        return false;
-      },
-      {
-        timeoutMsg: `Product "${productName}" was not found in search results`,
-      },
-    );
+  productCardByName(productName) {
+    return $(`[data-test="product-name"]=${productName}`);
+  }
 
+  async openProduct(productName) {
+    const productCard = this.productCardByName(productName);
+    await productCard.waitForClickable({
+      timeoutMsg: `Product "${productName}" was not found in search results`,
+    });
     await productCard.click();
   }
 }

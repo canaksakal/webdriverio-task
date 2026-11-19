@@ -2,6 +2,13 @@ const { browser, expect: expectWdio } = require("@wdio/globals");
 const LanguagePage = require("../pageobjects/language.page");
 const { translations } = require("../data/language.data");
 
+async function ensureLanguage(code) {
+  const currentCode = await LanguagePage.header.getCurrentLanguageCode();
+  if (currentCode !== code) {
+    await LanguagePage.header.changeLanguageTo(code);
+  }
+}
+
 async function expectNavMenuIn(languageName) {
   const expected = translations[languageName].navMenu;
   for (const [item, text] of Object.entries(expected)) {
@@ -25,6 +32,7 @@ async function expectFiltersIn(languageName) {
 }
 
 module.exports = {
+  ensureLanguage,
   expectNavMenuIn,
   expectFiltersIn,
 };

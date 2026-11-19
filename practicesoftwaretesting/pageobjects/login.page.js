@@ -34,11 +34,14 @@ class LoginPage extends BasePage {
     await this.enterEmail(email);
     await this.enterPassword(password);
     await this.submit();
+  }
+  async waitForLoggedIn() {
     await this.header.userMenu.waitForDisplayed();
   }
   async loginAs(credentials) {
     await this.open();
     await this.login(credentials);
+    await this.waitForLoggedIn();
   }
 }
 

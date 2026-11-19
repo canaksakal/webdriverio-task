@@ -2,9 +2,13 @@ const LoginPage = require("../pageobjects/login.page");
 const ProfilePage = require("../pageobjects/profile.page");
 const { createUser } = require("../helpers/user.helper");
 const { clearSession } = require("../helpers/session.helper");
-const { phoneNumbers, messages } = require("../data/user.data");
+const {
+  phoneNumbers,
+  messages,
+  generatePhoneNumber,
+} = require("../data/user.data");
 
-describe("Feature: Profile settings", () => {
+describe("Feature: Account Management", () => {
   let user;
   let originalPhone;
 
@@ -26,7 +30,7 @@ describe("Feature: Profile settings", () => {
   });
 
   it("User updates the phone number with a valid value", async () => {
-    const phoneNumber = await ProfilePage.generatePhoneNumber();
+    const phoneNumber = generatePhoneNumber();
     await ProfilePage.updatePhone(phoneNumber);
     await ProfilePage.expectSuccess(messages.profileUpdated);
     await ProfilePage.reopenAndGetPhone(phoneNumber);

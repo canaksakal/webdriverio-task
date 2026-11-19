@@ -1,7 +1,11 @@
 const { $ } = require("@wdio/globals");
 const BasePage = require("./base.page");
 
-class CheckoutPage extends BasePage{
+class CheckoutPage extends BasePage {
+  constructor() {
+    super("/checkout");
+  }
+
   get proceedFromCart() {
     return $('[data-test="proceed-1"]');
   }
@@ -87,6 +91,27 @@ class CheckoutPage extends BasePage{
   async getOrderConfirmation() {
     await this.orderConfirmation.waitForDisplayed();
     return await this.orderConfirmation.getText();
+  }
+  
+  async startCheckout() {
+    await this.proceedToCheckout();
+    await this.continueFromSignIn();
+  }
+
+  async fillAddress(address) {
+    await this.fillBillingAddress(address);
+    await this.continueFromAddress();
+  }
+
+  async pay(method) {
+    await this.selectPaymentMethod(method);
+    await this.confirmPayment();
+  }
+
+  async getInvoiceNumber() {
+    const text = await this.getOrderConfirmation();
+    const match = text.match(/INV-\d+/);
+    return match ? match[0] : null;
   }
 }
 

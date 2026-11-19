@@ -3,6 +3,10 @@ const BasePage = require("./base.page");
 const { toCents } = require("../helpers/money.helper");
 
 class ProductPage extends BasePage {
+  constructor() {
+    super("/product");
+  }
+
   get quantityInput() {
     return $('[data-test="quantity"]');
   }
@@ -17,7 +21,7 @@ class ProductPage extends BasePage {
   }
 
   async openById(productId) {
-    await browser.url(`/product/${productId}`);
+    await browser.url(`${this.path}/${productId}`);
     await this.waitForLoaded();
   }
 

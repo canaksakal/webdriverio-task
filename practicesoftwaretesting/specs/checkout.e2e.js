@@ -38,36 +38,17 @@ describe("Feature: Checkout", () => {
   });
 
   it(`User completes checkout with ${paymentMethod.toLowerCase()}`, async () => {
-    await CheckoutPage.proceedToCheckout();
-    await CheckoutPage.continueFromSignIn();
-    await CheckoutPage.fillBillingAddress(billingAddressDefaults);
-
-    await CheckoutPage.continueFromAddress();
-    await CheckoutPage.selectPaymentMethod(paymentMethod);
-    await CheckoutPage.confirmPayment();
-
-    const message = (
-      await CheckoutPage.getPaymentSuccessMessage()
-    ).toLowerCase();
-
-    message.should.match(
-      new RegExp(successMessage.replace(" is ", " (is|was) ")),
+    await CheckoutPage.startCheckout();
+    await CheckoutPage.fillAddress(billingAddressDefaults);
+    await CheckoutPage.pay(paymentMethod);
+    (await CheckoutPage.getPaymentSuccessMessage()).should.equal(
+      successMessage,
     );
 
     await CheckoutPage.placeOrder();
-    const confirmationText = await CheckoutPage.getOrderConfirmation();
-    const invoiceNumber = (confirmationText.match(/INV-\d+/) || [])[0];
+    const invoiceNumber = await CheckoutPage.getInvoiceNumber();
     chai.expect(invoiceNumber, "Invoice number should be shown").to.exist;
-    await InvoicePage.openInvoices();
 
-    await browser.waitUntil(
-      async () => {
-        const invoiceNumbers = await InvoicePage.getInvoiceNumbers();
-        return invoiceNumbers.includes(invoiceNumber);
-      },
-      {
-        timeoutMsg: `Invoice "${invoiceNumber}" was not found`,
-      },
-    );
+    await InvoicePage.waitForInvoice(invoiceNumber);
   });
 });
