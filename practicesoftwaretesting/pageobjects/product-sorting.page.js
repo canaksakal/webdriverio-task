@@ -1,5 +1,6 @@
-const { $, $$ } = require("@wdio/globals");
+const { $, $$, browser } = require("@wdio/globals");
 const BasePage = require("./base.page");
+const { isSorted } = require("../helpers/sorting.helper");
 
 class ProductSortingPage extends BasePage {
   constructor() {
@@ -44,6 +45,30 @@ class ProductSortingPage extends BasePage {
       prices.push(parseFloat(priceText.replace(/[^\d.]/g, "")));
     }
     return prices;
+  }
+
+  async getValuesFor(read) {
+    const readers = {
+      names: () => this.getProductNames(),
+      prices: () => this.getProductPrices(),
+    };
+    const reader = readers[read];
+    if (!reader) {
+      throw new Error(`Unknown sorting field "${read}"`);
+    }
+    return reader();
+  }
+
+  async waitForSorted({ read, compare }, sortingType) {
+    let values = [];
+    await browser.waitUntil(
+      async () => {
+        values = await this.getValuesFor(read);
+        return values.length > 1 && isSorted(values, compare);
+      },
+      { timeoutMsg: `Products are not ordered by "${sortingType}"` },
+    );
+    return values;
   }
 }
 

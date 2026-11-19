@@ -1,6 +1,7 @@
 const { browser, $, $$ } = require("@wdio/globals");
 const BasePage = require("./base.page");
 const CartRow = require("./components/cart-row.component");
+const { toCents } = require("../helpers/money.helper");
 
 class CartPage extends BasePage {
   constructor() {
@@ -17,6 +18,9 @@ class CartPage extends BasePage {
   }
   get cartComponent() {
     return $("app-cart");
+  }
+  get cartTotal() {
+    return $('[data-test="cart-total"]');
   }
 
   async hasNoCart() {
@@ -49,6 +53,9 @@ class CartPage extends BasePage {
       items.push(await row.toItem());
     }
     return items;
+  }
+  async getCartTotal() {
+    return toCents(await this.cartTotal.getText());
   }
 }
 

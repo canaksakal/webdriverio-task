@@ -33,6 +33,27 @@ class CheckoutPage {
     await this.proceedFromSignIn.waitForClickable();
     await this.proceedFromSignIn.click();
   }
+
+  async fillBillingAddress(address) {
+    for (const [field, value] of Object.entries(address)) {
+      const input = this.addressField(field);
+
+      await input.waitForDisplayed({
+        timeoutMsg: `Billing address field "${field}" is not on the page`,
+      });
+
+      if ((await input.getTagName()) === "select") {
+        await input.selectByVisibleText(value);
+      } else {
+        await input.setValue(value);
+      }
+    }
+
+    await this.proceedFromAddress.waitForEnabled({
+      timeoutMsg: "Proceed is disabled after filling the billing address",
+    });
+  }
+
   async continueFromAddress() {
     await this.proceedFromAddress.waitForClickable();
     await this.proceedFromAddress.click();

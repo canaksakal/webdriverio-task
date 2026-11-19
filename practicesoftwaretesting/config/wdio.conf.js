@@ -1,4 +1,18 @@
-require('dotenv').config();
+require("dotenv").config();
+const TIMEOUTS = require("./timeouts");
+
+const REQUIRED_ENV_VARS = [
+  "USER_EMAIL",
+  "USER_PASSWORD",
+  "USER_FULL_NAME",
+  "API_URL",
+];
+
+for (const name of REQUIRED_ENV_VARS) {
+  if (!process.env[name]) {
+    throw new Error(`${name} is not set in .env`);
+  }
+}
 
 exports.config = {
   runner: "local",
@@ -24,14 +38,14 @@ exports.config = {
   bail: 0,
   baseUrl: "https://practicesoftwaretesting.com",
 
-  waitforTimeout: 10000,
-  connectionRetryTimeout: 120000,
+  waitforTimeout: TIMEOUTS.DEFAULT,
+  connectionRetryTimeout: TIMEOUTS.CONNECTION,
   connectionRetryCount: 3,
 
   framework: "mocha",
   reporters: ["spec"],
   mochaOpts: {
     ui: "bdd",
-    timeout: 60000,
+    timeout: TIMEOUTS.TEST,
   },
 };

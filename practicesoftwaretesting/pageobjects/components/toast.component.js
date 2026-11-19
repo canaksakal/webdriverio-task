@@ -7,11 +7,10 @@ class ToastComponent {
     );
   }
 
-  async getText() {
+  async waitForVisible() {
     await this.root.waitForDisplayed();
     return (await this.root.getText()).trim();
   }
-
   async waitForGone() {
     await this.root.waitForDisplayed({ reverse: true });
   }

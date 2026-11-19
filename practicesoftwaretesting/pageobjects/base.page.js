@@ -7,7 +7,9 @@ module.exports = class BasePage {
     this.header = new HeaderComponent();
     this.toast = new ToastComponent();
   }
-
+  open() {
+    return browser.url(this.path);
+  }
   get pageTitle() {
     return $('[data-test="page-title"]');
   }
@@ -15,8 +17,7 @@ module.exports = class BasePage {
   get navMenu() {
     return $('[data-test="nav-menu"]');
   }
-
-  open() {
-    return browser.url(this.path);
+  get navSignIn() {
+    return $('[data-test="nav-sign-in"]');
   }
 };

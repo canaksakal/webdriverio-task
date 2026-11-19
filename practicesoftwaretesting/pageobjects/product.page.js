@@ -1,5 +1,6 @@
-const { $ } = require("@wdio/globals");
+const { $, browser } = require("@wdio/globals");
 const BasePage = require("./base.page");
+const { toCents } = require("../helpers/money.helper");
 
 class ProductPage extends BasePage {
   get quantityInput() {
@@ -10,6 +11,14 @@ class ProductPage extends BasePage {
   }
   get addToFavoritesButton() {
     return $('[data-test="add-to-favorites"]');
+  }
+  get unitPrice() {
+    return $('[data-test="unit-price"]');
+  }
+
+  async openById(productId) {
+    await browser.url(`/product/${productId}`);
+    await this.waitForLoaded();
   }
 
   async waitForLoaded() {
@@ -27,6 +36,9 @@ class ProductPage extends BasePage {
 
   async addToFavorites() {
     await this.addToFavoritesButton.click();
+  }
+  async getUnitPrice() {
+    return toCents(await this.unitPrice.getText());
   }
 }
 

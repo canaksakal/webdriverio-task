@@ -1,4 +1,4 @@
-const { browser, $ } = require("@wdio/globals");
+const { browser, $$, $ } = require("@wdio/globals");
 const { expect } = require("chai");
 const BasePage = require("./base.page");
 
@@ -31,6 +31,14 @@ class ProfilePage extends BasePage {
       '//form[.//*[@data-test="update-profile-submit"]]//*[@role="alert"]',
     );
   }
+  get formAlerts() {
+    return $$(
+      '//form[.//*[@data-test="update-profile-submit"]]//*[@role="alert"]',
+    );
+  }
+  get phoneError() {
+    return $('[role="alert"].alert-danger');
+  }
 
   async generatePhoneNumber() {
     return `05${Math.floor(100000000 + Math.random() * 900000000)}`;
@@ -45,17 +53,17 @@ class ProfilePage extends BasePage {
     expect(await this.successMessage.getText()).to.include(expectedMessage);
   }
 
-  async expectPhoneInvalid() {
-    await browser.waitUntil(
-      async () =>
-        (await this.inputPhone.getAttribute("class")).includes("is-invalid"),
-      { timeoutMsg: "The phone field was not marked as invalid" },
-    );
-  }
-
-  async expectPhoneNumber(expectedPhone) {
+  async reopenAndGetPhone(expectedPhone) {
     await this.open();
     expect(await this.inputPhone.getValue()).to.equal(expectedPhone);
+  }
+  async expectNoSuccess(successMessage) {
+    const texts = await this.formAlerts.map((alert) => alert.getText());
+    expect(texts.join(" ")).to.not.include(successMessage);
+  }
+  async expectPhoneError(expectedMessage) {
+    await this.phoneError.waitForDisplayed();
+    expect(await this.phoneError.getText()).to.include(expectedMessage);
   }
 }
 

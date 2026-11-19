@@ -1,7 +1,7 @@
-const { $$, browser } = require("@wdio/globals");
+const { $, $$, browser } = require("@wdio/globals");
 const BasePage = require("./base.page");
 const FavoriteCard = require("./components/favorite-card.component");
-
+const TIMEOUTS = require("../config/timeouts");
 class FavoritesPage extends BasePage {
   constructor() {
     super("/account/favorites");
@@ -16,14 +16,30 @@ class FavoritesPage extends BasePage {
     return $$('[data-test^="favorite-"]');
   }
 
+  get emptyStateMessage() {
+    return $("div*=There are no favorites yet");
+  }
+
   async waitForFavoritesToLoad() {
-    await browser
-      .waitUntil(async () => (await this.favoriteCards).length > 0, {
-        timeout: 5000,
-      })
-      .catch((err) => {
-        if (!/timeout|timed out/i.test(err.message)) throw err; // only "empty" is OK
-      });
+    await browser.waitUntil(
+      () =>
+        browser.execute(() =>
+          performance
+            .getEntriesByType("resource")
+            .some((e) => /\/favorites(\?|$)/.test(e.name) && e.responseEnd > 0),
+        ),
+      { timeoutMsg: "The favorites request did not complete" },
+    );
+    await browser.waitUntil(
+      async () =>
+        (await this.favoriteCards).length > 0 ||
+        (await this.emptyStateMessage.isDisplayed()),
+      {
+        timeout: TIMEOUTS.SHORT,
+        timeoutMsg:
+          "Favorites page showed neither favorite cards nor the empty-state message",
+      },
+    );
   }
 
   async getFavoriteCards() {
@@ -40,7 +56,6 @@ class FavoritesPage extends BasePage {
 
   async getFavorites() {
     const cards = await this.getFavoriteCards();
-
     const names = [];
     for (const card of cards) {
       names.push(await card.getName());

@@ -13,7 +13,7 @@ async function ensureInFavorites(productName) {
   await openProductDetails(productName);
   await ProductPage.addToFavorites();
 
-  await ProductPage.toast.getText();
+  await ProductPage.toast.waitForVisible();
   await ProductPage.toast.waitForGone();
 
   await FavoritesPage.open();
@@ -27,6 +27,7 @@ async function ensureInFavorites(productName) {
 }
 
 async function removeFromFavorites(productName) {
+  await FavoritesPage.open();
   const favorite = await FavoritesPage.findFavoriteCard(productName);
 
   if (!favorite) return;

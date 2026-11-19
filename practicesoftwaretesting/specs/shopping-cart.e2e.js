@@ -19,6 +19,7 @@ describe("Feature: Shopping cart", () => {
   successfulCartAdditions.forEach(({ product, quantity, successMessage }) => {
     it(`User adds ${quantity} units of "${product}" to the cart successfully`, async () => {
       await openProductDetails(product);
+      const expectedUnitPrice = await ProductPage.getUnitPrice();
       await ProductPage.addToCart(quantity);
       await expectWdio(ProductPage.toast.root).toHaveText(
         expectWdio.stringContaining(successMessage),
@@ -30,6 +31,20 @@ describe("Feature: Shopping cart", () => {
       const item = items.find((i) => i.product === product);
       chai.expect(item, `"${product}" should be in the cart`).to.exist;
       item.quantity.should.equal(quantity);
+      item.unitPrice.should.equal(
+        expectedUnitPrice,
+        "unit price in cart should match product page",
+      );
+      item.linePrice.should.equal(
+        expectedUnitPrice * quantity,
+        "line price should be unit price × quantity",
+      );
+
+      const expectedTotal = items.reduce((sum, i) => sum + i.linePrice, 0);
+      (await CartPage.getCartTotal()).should.equal(
+        expectedTotal,
+        "cart total should equal sum of line prices",
+      );
     });
   });
 
@@ -43,8 +58,13 @@ describe("Feature: Shopping cart", () => {
       );
 
       await CartPage.open();
-      const items = await CartPage.getCartItems();
-      items.map((i) => i.product).should.not.include(product);
+      await expectWdio(CartPage.cartComponent).toExist();
+      chai.expect(
+        await CartPage.hasNoCart(),
+        "no cart should be created after a failed add",
+      ).to.be.true;
+      await expectWdio(CartPage.cartLink).not.toBeDisplayed();
+      await expectWdio(CartPage.rows).toBeElementsArrayOfSize(0);
     });
   });
 });

@@ -1,6 +1,8 @@
 module.exports = {
   validCredentials: [
     {
+      scenario: "registered customer",
+      fullName: process.env.USER_FULL_NAME,
       email: process.env.USER_EMAIL,
       password: process.env.USER_PASSWORD,
     },
@@ -24,10 +26,20 @@ module.exports = {
   },
   messages: {
     profileUpdated: "Your profile is successfully updated!",
+    phoneInvalid:
+      "Please enter a valid phone number (digits, spaces and ( ) + - only).",
   },
+
   invalidCredentials: [
     {
+      scenario: "unregistered email",
       email: "invalid@example.com",
+      password: "wrongpassword",
+      errorMessage: "Invalid email or password",
+    },
+    {
+      scenario: "registered email with wrong password",
+      email: process.env.USER_EMAIL,
       password: "wrongpassword",
       errorMessage: "Invalid email or password",
     },

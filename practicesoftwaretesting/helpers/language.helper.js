@@ -1,9 +1,6 @@
-const chai = require("chai");
 const { browser, expect: expectWdio } = require("@wdio/globals");
 const LanguagePage = require("../pageobjects/language.page");
 const { translations } = require("../data/language.data");
-
-chai.should();
 
 async function expectNavMenuIn(languageName) {
   const expected = translations[languageName].navMenu;
@@ -22,12 +19,9 @@ async function expectFiltersIn(languageName) {
       return expected.every((text) => headings.includes(text));
     },
     {
-      timeoutMsg: `Product filters are not displayed in ${languageName}`,
+      timeoutMsg: `Filters in ${languageName} were not shown. Expected: ${expected.join(", ")}`,
     },
   );
-
-  const headings = await LanguagePage.getFilterHeadings();
-  headings.should.include.members(expected);
 }
 
 module.exports = {

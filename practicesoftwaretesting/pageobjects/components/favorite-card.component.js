@@ -1,4 +1,3 @@
-
 class FavoriteCard {
   constructor(rootElement) {
     this.root = rootElement;

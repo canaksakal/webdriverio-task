@@ -1,5 +1,5 @@
 const chai = require("chai");
-const { browser, expect: expectWdio } = require("@wdio/globals");
+const { browser } = require("@wdio/globals");
 chai.should();
 const LoginPage = require("../pageobjects/login.page");
 const ProductPage = require("../pageobjects/product.page");
@@ -10,7 +10,7 @@ const InvoicePage = require("../pageobjects/invoice.page");
 const { clearSession } = require("../helpers/session.helper");
 const { validCredentials } = require("../data/user.data");
 const checkoutData = require("../data/checkout.data");
-const { ensureBillingAddressIsFilled } = require("../helpers/checkout.helper");
+
 const { email, password } = validCredentials[0];
 const {
   product,
@@ -27,7 +27,7 @@ describe("Feature: Checkout", () => {
     (await browser.getUrl()).should.contain("/account");
     await openProductDetails(product);
     await ProductPage.addToCart(quantity);
-    await ProductPage.toast.getText();
+    await ProductPage.toast.waitForVisible();
     await ProductPage.toast.waitForGone();
     await CartPage.open();
 
@@ -40,8 +40,8 @@ describe("Feature: Checkout", () => {
   it(`User completes checkout with ${paymentMethod.toLowerCase()}`, async () => {
     await CheckoutPage.proceedToCheckout();
     await CheckoutPage.continueFromSignIn();
-    await ensureBillingAddressIsFilled(billingAddressDefaults);
-    await expectWdio(CheckoutPage.proceedFromAddress).toBeEnabled();
+    await CheckoutPage.fillBillingAddress(billingAddressDefaults);
+
     await CheckoutPage.continueFromAddress();
     await CheckoutPage.selectPaymentMethod(paymentMethod);
     await CheckoutPage.confirmPayment();
@@ -59,7 +59,7 @@ describe("Feature: Checkout", () => {
     const invoiceNumber = (confirmationText.match(/INV-\d+/) || [])[0];
     chai.expect(invoiceNumber, "Invoice number should be shown").to.exist;
     await InvoicePage.openInvoices();
-    
+
     await browser.waitUntil(
       async () => {
         const invoiceNumbers = await InvoicePage.getInvoiceNumbers();

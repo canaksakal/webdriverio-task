@@ -25,14 +25,12 @@ describe("Feature: Favorites", () => {
 
   successfulFavoritesAdditions.forEach(({ product, successMessage }) => {
     it(`Adding "${product}" to favorites successfully`, async () => {
-      await FavoritesPage.open();
       await removeFromFavorites(product);
       (await FavoritesPage.getFavorites()).should.not.include(product);
       await openProductDetails(product);
       await ProductPage.addToFavorites();
       await expectWdio(ProductPage.toast.root).toHaveText(
         expectWdio.stringContaining(successMessage),
-        { ignoreCase: true },
       );
 
       await FavoritesPage.open();
@@ -43,14 +41,21 @@ describe("Feature: Favorites", () => {
   duplicateFavoritesAdditions.forEach(({ product, errorMessage }) => {
     it(`Adding "${product}" to favorites which is already added`, async () => {
       await ensureInFavorites(product);
-      await FavoritesPage.open();
-      (await FavoritesPage.getFavorites()).should.include(product);
+
       await openProductDetails(product);
       await ProductPage.addToFavorites();
       await expectWdio(ProductPage.toast.root).toHaveText(
         expectWdio.stringContaining(errorMessage),
-        { ignoreCase: true },
       );
+
+      await FavoritesPage.open();
+      const favorites = await FavoritesPage.getFavorites();
+      favorites
+        .filter((name) => name === product)
+        .should.have.lengthOf(
+          1,
+          `"${product}" should appear exactly once in favorites`,
+        );
     });
   });
 });

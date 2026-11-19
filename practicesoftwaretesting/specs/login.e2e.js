@@ -12,25 +12,31 @@ describe("Feature: User authentication", () => {
     await expectWdio(LoginPage.inputEmail).toBeDisplayed();
   });
 
-  validCredentials.forEach(({ email, password }) => {
-    it(`Successful sign-in with valid credentials`, async () => {
+  validCredentials.forEach(({ scenario, fullName, email, password }) => {
+    it(`Successful sign-in: ${scenario}`, async () => {
       await LoginPage.login({ email, password });
 
-      const currentUrl = await browser.getUrl();
-      currentUrl.should.contain("/account");
+      await expectWdio(browser).toHaveUrl(
+        expectWdio.stringContaining("/account"),
+      );
+      await expectWdio(LoginPage.navMenu).toHaveText(fullName);
+      await expectWdio(LoginPage.pageTitle).toHaveText("My account");
     });
   });
 
-  invalidCredentials.forEach(({ email, password, errorMessage }) => {
-    it(`Failed sign-in with invalid credentials`, async () => {
+  invalidCredentials.forEach(({ scenario, email, password, errorMessage }) => {
+    it(`Failed sign-in: ${scenario}`, async () => {
       await LoginPage.enterEmail(email);
       await LoginPage.enterPassword(password);
       await LoginPage.submit();
 
-      await expectWdio(LoginPage.loginError).toBeDisplayed();
       await expectWdio(LoginPage.loginError).toHaveText(errorMessage);
-      const error = await LoginPage.loginError.getText();
-      error.should.equal(errorMessage);
+      await expectWdio(browser).toHaveUrl(
+        expectWdio.stringContaining("/auth/login"),
+      );
+      await expectWdio(LoginPage.navMenu).not.toBeDisplayed();
+      await expectWdio(LoginPage.navSignIn).toBeDisplayed();
+      await expectWdio(LoginPage.inputEmail).toBeDisplayed();
     });
   });
 });
