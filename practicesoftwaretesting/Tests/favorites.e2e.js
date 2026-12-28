@@ -1,18 +1,18 @@
 const { expect: expectWdio } = require("@wdio/globals");
 const chai = require("chai");
 chai.should();
-const { openProductDetails } = require("../helpers/product.helper");
-const { validCredentials } = require("../data/user.data");
-const { pages } = require("./../pageobjects");
+const { openProductDetails } = require("../Business/helpers/product.helper");
+const { validCredentials } = require("../Data/user.data");
+const { pages } = require("../Business/pageobjects");
 const {
   successfulFavoritesAdditions,
   duplicateFavoritesAdditions,
-} = require("../data/favorites.data");
-const { clearSession } = require("../helpers/session.helper");
+} = require("../Data/favorites.data");
+const { clearSession } = require("../Business/helpers/session.helper");
 const {
   ensureInFavorites,
   removeFromFavorites,
-} = require("../helpers/favorites.helper");
+} = require("../Business/helpers/favorites.helper");
 const [validUser] = validCredentials;
 
 describe("Feature: Favorites", () => {

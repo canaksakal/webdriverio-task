@@ -17,7 +17,7 @@ for (const name of REQUIRED_ENV_VARS) {
 exports.config = {
   runner: "local",
 
-  specs: ["../specs/**/*.js"],
+  specs: ["../../Tests/**/*.e2e.js"],
 
   exclude: [],
 

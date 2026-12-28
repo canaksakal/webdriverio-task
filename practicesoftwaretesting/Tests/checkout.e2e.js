@@ -1,11 +1,11 @@
 const chai = require("chai");
 const { browser } = require("@wdio/globals");
 chai.should();
-const { openProductDetails } = require("../helpers/product.helper");
-const { clearSession } = require("../helpers/session.helper");
-const { validCredentials } = require("../data/user.data");
-const checkoutData = require("../data/checkout.data");
-const { pages } = require("./../pageobjects");
+const { openProductDetails } = require("../Business/helpers/product.helper");
+const { clearSession } = require("../Business/helpers/session.helper");
+const { validCredentials } = require("../Data/user.data");
+const checkoutData = require("../Data/checkout.data");
+const { pages } = require("../Business/pageobjects");
 
 const { email, password } = validCredentials[0];
 const {

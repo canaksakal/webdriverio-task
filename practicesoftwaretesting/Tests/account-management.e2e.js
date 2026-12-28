@@ -1,11 +1,11 @@
-const { pages } = require("./../pageobjects");
-const { createUser } = require("../helpers/user.helper");
-const { clearSession } = require("../helpers/session.helper");
+const { pages } = require("../Business/pageobjects");
+const { createUser } = require("../Business/helpers/user.helper");
+const { clearSession } = require("../Business/helpers/session.helper");
 const {
   phoneNumbers,
   messages,
   generatePhoneNumber,
-} = require("../data/user.data");
+} = require("../Data/user.data");
 
 describe("Feature: Account Management", () => {
   let user;

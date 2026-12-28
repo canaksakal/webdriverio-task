@@ -1,12 +1,12 @@
 const { expect: expectWdio } = require("@wdio/globals");
-const { clearSession } = require("../helpers/session.helper");
+const { clearSession } = require("../Business/helpers/session.helper");
 const {
   ensureLanguage,
   expectNavMenuIn,
   expectFiltersIn,
-} = require("../helpers/language.helper");
-const { pages } = require("./../pageobjects");
-const { translations, languageExamples } = require("../data/language.data");
+} = require("../Business/helpers/language.helper");
+const { pages } = require("../Business/pageobjects");
+const { translations, languageExamples } = require("../Data/language.data");
 
 describe("Feature: Language", () => {
   beforeEach(async () => {

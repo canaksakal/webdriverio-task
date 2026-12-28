@@ -1,5 +1,5 @@
 const { randomBytes } = require("node:crypto");
-const { newUserProfile } = require("../data/user.data");
+const { newUserProfile } = require("../../Data/user.data");
 
 const API_URL = process.env.API_URL;
 

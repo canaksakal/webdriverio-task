@@ -1,8 +1,8 @@
 const chai = require("chai");
 chai.should();
-const { clearSession } = require("../helpers/session.helper");
-const { searchExamples } = require("../data/product-search.data");
-const { pages } = require("./../pageobjects");
+const { clearSession } = require("../Business/helpers/session.helper");
+const { searchExamples } = require("../Data/product-search.data");
+const { pages } = require("../Business/pageobjects");
 
 describe("Feature: Product searching", () => {
   beforeEach(async () => {

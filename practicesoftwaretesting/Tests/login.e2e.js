@@ -1,7 +1,7 @@
 const { browser, expect: expectWdio } = require("@wdio/globals");
-const { validCredentials, invalidCredentials } = require("../data/user.data");
-const { clearSession } = require("../helpers/session.helper");
-const { pages } = require("./../pageobjects");
+const { validCredentials, invalidCredentials } = require("../Data/user.data");
+const { clearSession } = require("../Business/helpers/session.helper");
+const { pages } = require("../Business/pageobjects");
 
 describe("Feature: User authentication", () => {
   beforeEach(async () => {

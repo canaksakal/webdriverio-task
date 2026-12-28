@@ -1,7 +1,7 @@
 const { $, $$, browser } = require("@wdio/globals");
 const BasePage = require("./base.page");
 const { FavoriteCard } = require("./../components");
-const TIMEOUTS = require("../../config/timeouts");
+const TIMEOUTS = require("../../../Core/config/timeouts");
 class FavoritesPage extends BasePage {
   constructor() {
     super("/account/favorites");

@@ -1,9 +1,9 @@
 const chai = require("chai");
 const { expect: expectWdio } = require("@wdio/globals");
 chai.should();
-const { clearSession } = require("../helpers/session.helper");
-const { sortingTypes, sortingExamples } = require("../data/sorting.data");
-const { pages } = require("./../pageobjects");
+const { clearSession } = require("../Business/helpers/session.helper");
+const { sortingTypes, sortingExamples } = require("../Data/sorting.data");
+const { pages } = require("../Business/pageobjects");
 
 describe("Feature: Product sorting", () => {
   beforeEach(async () => {

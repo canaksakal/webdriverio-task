@@ -1,13 +1,13 @@
 const chai = require("chai");
 const { expect: expectWdio } = require("@wdio/globals");
 chai.should();
-const { openProductDetails } = require("../helpers/product.helper");
-const { clearSession } = require("../helpers/session.helper");
+const { openProductDetails } = require("../Business/helpers/product.helper");
+const { clearSession } = require("../Business/helpers/session.helper");
 const {
   successfulCartAdditions,
   failedCartAdditions,
-} = require("../data/shopping-cart.data");
-const { pages } = require("./../pageobjects");
+} = require("../Data/shopping-cart.data");
+const { pages } = require("../Business/pageobjects");
 
 describe("Feature: Shopping cart", () => {
   beforeEach(async () => {

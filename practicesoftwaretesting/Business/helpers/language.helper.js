@@ -1,7 +1,7 @@
 const { browser, expect: expectWdio } = require("@wdio/globals");
 const { pages } = require("../pageobjects");
 const LanguagePage = pages("language");
-const { translations } = require("../data/language.data");
+const { translations } = require("../../Data/language.data");
 
 async function ensureLanguage(code) {
   const currentCode = await LanguagePage.header.getCurrentLanguageCode();
