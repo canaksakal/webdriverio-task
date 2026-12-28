@@ -1,6 +1,6 @@
 const { $, browser } = require("@wdio/globals");
 const BasePage = require("./base.page");
-const { toCents } = require("../helpers/money.helper");
+const { toCents } = require("../../helpers/money.helper");
 
 class ProductPage extends BasePage {
   constructor() {
@@ -46,4 +46,4 @@ class ProductPage extends BasePage {
   }
 }
 
-module.exports = new ProductPage();
+module.exports = ProductPage;

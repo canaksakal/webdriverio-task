@@ -115,4 +115,4 @@ class CheckoutPage extends BasePage {
   }
 }
 
-module.exports = new CheckoutPage();
+module.exports = CheckoutPage;

@@ -1,6 +1,6 @@
 const { $, $$, browser } = require("@wdio/globals");
 const BasePage = require("./base.page");
-const { isSorted } = require("../helpers/sorting.helper");
+const { isSorted } = require("../../helpers/sorting.helper");
 
 class ProductSortingPage extends BasePage {
   constructor() {
@@ -72,4 +72,4 @@ class ProductSortingPage extends BasePage {
   }
 }
 
-module.exports = new ProductSortingPage();
+module.exports = ProductSortingPage;

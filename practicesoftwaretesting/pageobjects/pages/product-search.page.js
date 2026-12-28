@@ -65,4 +65,4 @@ class ProductSearchPage extends BasePage {
   }
 }
 
-module.exports = new ProductSearchPage();
+module.exports = ProductSearchPage;

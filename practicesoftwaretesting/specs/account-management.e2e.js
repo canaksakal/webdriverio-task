@@ -1,5 +1,4 @@
-const LoginPage = require("../pageobjects/login.page");
-const ProfilePage = require("../pageobjects/profile.page");
+const { pages } = require("./../pageobjects");
 const { createUser } = require("../helpers/user.helper");
 const { clearSession } = require("../helpers/session.helper");
 const {
@@ -18,28 +17,28 @@ describe("Feature: Account Management", () => {
 
   beforeEach(async () => {
     await clearSession();
-    await LoginPage.loginAs(user);
-    await ProfilePage.open();
-    originalPhone = await ProfilePage.inputPhone.getValue();
+    await pages("login").loginAs(user);
+    await pages("profile").open();
+    originalPhone = await pages("profile").inputPhone.getValue();
   });
 
   afterEach(async () => {
-    await ProfilePage.open();
-    await ProfilePage.updatePhone(originalPhone);
-    await ProfilePage.expectSuccess(messages.profileUpdated);
+    await pages("profile").open();
+    await pages("profile").updatePhone(originalPhone);
+    await pages("profile").expectSuccess(messages.profileUpdated);
   });
 
   it("User updates the phone number with a valid value", async () => {
     const phoneNumber = generatePhoneNumber();
-    await ProfilePage.updatePhone(phoneNumber);
-    await ProfilePage.expectSuccess(messages.profileUpdated);
-    await ProfilePage.reopenAndGetPhone(phoneNumber);
+    await pages("profile").updatePhone(phoneNumber);
+    await pages("profile").expectSuccess(messages.profileUpdated);
+    await pages("profile").reopenAndGetPhone(phoneNumber);
   });
 
   it(`User updates the phone number with an invalid value (${phoneNumbers.invalidText}) and it fails`, async () => {
-    await ProfilePage.updatePhone(phoneNumbers.invalidText);
-    await ProfilePage.expectPhoneError(messages.phoneInvalid);
-    await ProfilePage.expectNoSuccess(messages.profileUpdated);
-    await ProfilePage.reopenAndGetPhone(originalPhone);
+    await pages("profile").updatePhone(phoneNumbers.invalidText);
+    await pages("profile").expectPhoneError(messages.phoneInvalid);
+    await pages("profile").expectNoSuccess(messages.profileUpdated);
+    await pages("profile").reopenAndGetPhone(originalPhone);
   });
 });

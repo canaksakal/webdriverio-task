@@ -5,15 +5,15 @@ const {
   expectNavMenuIn,
   expectFiltersIn,
 } = require("../helpers/language.helper");
-const LanguagePage = require("../pageobjects/language.page");
+const { pages } = require("./../pageobjects");
 const { translations, languageExamples } = require("../data/language.data");
 
 describe("Feature: Language", () => {
   beforeEach(async () => {
     await clearSession();
-    await LanguagePage.open();
-    await expectWdio(LanguagePage.header.languageSelect).toBeDisplayed();
-    await expectWdio(LanguagePage.header.signInLink).toBeDisplayed();
+    await pages("language").open();
+    await expectWdio(pages("language").header.languageSelect).toBeDisplayed();
+    await expectWdio(pages("language").header.signInLink).toBeDisplayed();
   });
 
   languageExamples.forEach(({ defaultLanguage, targetLanguage }) => {
@@ -21,7 +21,7 @@ describe("Feature: Language", () => {
       await ensureLanguage(translations[defaultLanguage].code);
       await expectNavMenuIn(defaultLanguage);
 
-      await LanguagePage.header.changeLanguageTo(
+      await pages("language").header.changeLanguageTo(
         translations[targetLanguage].code,
       );
 

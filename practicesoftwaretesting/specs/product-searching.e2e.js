@@ -1,26 +1,24 @@
 const chai = require("chai");
 chai.should();
-const ProductSearchPage = require("../pageobjects/product-search.page");
 const { clearSession } = require("../helpers/session.helper");
 const { searchExamples } = require("../data/product-search.data");
+const { pages } = require("./../pageobjects");
 
 describe("Feature: Product searching", () => {
-
   beforeEach(async () => {
     await clearSession();
-    await ProductSearchPage.open();
+    await pages("productSearch").open();
   });
 
   searchExamples.forEach(({ product }) => {
-
     it(`User searches for a "${product}" by its exact name`, async () => {
-      await ProductSearchPage.searchFor(product);
-      await ProductSearchPage.waitForSearchResults(product);
-      const names = await ProductSearchPage.getProductNames();
-      
+      await pages("productSearch").searchFor(product);
+      await pages("productSearch").waitForSearchResults(product);
+      const names = await pages("productSearch").getProductNames();
+
       names.should.not.be.empty;
       names.should.include(product);
-      const caption = await ProductSearchPage.getSearchCaption();
+      const caption = await pages("productSearch").getSearchCaption();
       caption.should.contain(product);
     });
   });

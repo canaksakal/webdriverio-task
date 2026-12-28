@@ -19,4 +19,4 @@ class LanguagePage extends BasePage {
   }
 }
 
-module.exports = new LanguagePage();
+module.exports = LanguagePage;

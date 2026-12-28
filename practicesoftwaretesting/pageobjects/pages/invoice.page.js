@@ -63,4 +63,4 @@ class InvoicePage extends BasePage {
   }
 }
 
-module.exports = new InvoicePage();
+module.exports = InvoicePage;

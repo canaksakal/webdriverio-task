@@ -1,7 +1,7 @@
 const { browser, $, $$ } = require("@wdio/globals");
 const BasePage = require("./base.page");
-const CartRow = require("./components/cart-row.component");
-const { toCents } = require("../helpers/money.helper");
+const { CartRow } = require("./../components");
+const { toCents } = require("../../helpers/money.helper");
 
 class CartPage extends BasePage {
   constructor() {
@@ -56,4 +56,4 @@ class CartPage extends BasePage {
   }
 }
 
-module.exports = new CartPage();
+module.exports = CartPage;

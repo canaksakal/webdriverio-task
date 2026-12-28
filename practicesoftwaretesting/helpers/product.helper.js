@@ -1,4 +1,5 @@
-const ProductPage = require("../pageobjects/product.page");
+const { pages } = require("../pageobjects");
+const ProductPage = pages("product");
 const API_URL = process.env.API_URL;
 
 async function getProductIdByName(productName) {
@@ -15,7 +16,7 @@ async function getProductIdByName(productName) {
 
   const { data } = await response.json();
   const product = data.find((p) => p.name === productName);
-  
+
   if (!product) {
     throw new Error(`Product "${productName}" not found via API`);
   }

@@ -2,27 +2,27 @@ const chai = require("chai");
 const { expect: expectWdio } = require("@wdio/globals");
 chai.should();
 const { clearSession } = require("../helpers/session.helper");
-const ProductSortingPage = require("../pageobjects/product-sorting.page");
 const { sortingTypes, sortingExamples } = require("../data/sorting.data");
+const { pages } = require("./../pageobjects");
 
 describe("Feature: Product sorting", () => {
   beforeEach(async () => {
     await clearSession();
-    await ProductSortingPage.open();
-    await expectWdio(ProductSortingPage.sortingSelect).toBeDisplayed();
-    await ProductSortingPage.waitForProductsDisplayed();
+    await pages("productSort").open();
+    await expectWdio(pages("productSort").sortingSelect).toBeDisplayed();
+    await pages("productSort").waitForProductsDisplayed();
   });
 
   sortingExamples.forEach(({ sortingType }) => {
     it(`User sorts products by "${sortingType}"`, async () => {
       const config = sortingTypes[sortingType];
 
-      await ProductSortingPage.selectSortingOption(config.value);
-      await expectWdio(ProductSortingPage.sortingSelect).toHaveValue(
+      await pages("productSort").selectSortingOption(config.value);
+      await expectWdio(pages("productSort").sortingSelect).toHaveValue(
         config.value,
       );
 
-      const values = await ProductSortingPage.waitForSorted(
+      const values = await pages("productSort").waitForSorted(
         config,
         sortingType,
       );

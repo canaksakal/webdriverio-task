@@ -1,7 +1,9 @@
 const { browser } = require("@wdio/globals");
-const ProductPage = require("../pageobjects/product.page");
+const { pages } = require("../pageobjects");
 const { openProductDetails } = require("./product.helper");
-const FavoritesPage = require("../pageobjects/favorites.page");
+
+const ProductPage = pages("product");
+const FavoritesPage = pages("favorites");
 
 async function ensureInFavorites(productName) {
   await FavoritesPage.open();
