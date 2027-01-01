@@ -1,5 +1,10 @@
 require("dotenv").config();
+const path = require("path");
+const { ReportAggregator, ReportEvents } = require("@wdio/html-reporter");
 const TIMEOUTS = require("./timeouts");
+
+const REPORT_DIR = "./reports/html-reports/";
+let reportAggregator;
 
 const REQUIRED_ENV_VARS = [
   "USER_EMAIL",
@@ -43,9 +48,42 @@ exports.config = {
   connectionRetryCount: 3,
 
   framework: "mocha",
-  reporters: ["spec"],
+  reporters: [
+    "dot",
+    "spec",
+    [
+      "html",
+      {
+        outputDir: REPORT_DIR,
+        filename: "report.html",
+        reportTitle: "Practice Software Testing Report",
+        useOnAfterCommandForScreenshot: false,
+      },
+    ],
+  ],
   mochaOpts: {
     ui: "bdd",
     timeout: TIMEOUTS.TEST,
+  },
+  onPrepare: function () {
+    reportAggregator = new ReportAggregator({
+      outputDir: REPORT_DIR,
+      filename: "master-report.html",
+      reportTitle: "Practice Software Testing - Master Report",
+      linkScreenshots: true,
+      collapseTests: true,
+      showInBrowser: true, // opens the report when the run ends
+    });
+    reportAggregator.clean(); // empties the report folder before each run
+  },
+
+  onComplete: async function () {
+    await reportAggregator.createReport();
+  },
+  afterTest: async function (test, context, { passed }) {
+    if (passed) return;
+    const file = path.join(REPORT_DIR, "screenshots", `${Date.now()}.png`);
+    await browser.saveScreenshot(file);
+    new ReportEvents().logScreenshot(file);
   },
 };
